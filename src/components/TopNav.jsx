@@ -7,21 +7,24 @@ export default function TopNav() {
   const { currentUser, logout } = useAuth()
 
   return (
-    <nav className="bg-black border-b border-gray-800 px-6 py-3 flex items-center justify-between">
-      <Logo size={36} subtitle={true} />
+    <nav className="h-12 bg-[#111214] border-b border-[#25262b] px-4 flex items-center justify-between">
+      <Logo size={28} textSize="text-base" />
 
-      <div className="flex items-center space-x-4">
-        <div className="flex items-center space-x-2 bg-gradient-to-r from-orange-500 to-red-500 px-4 py-2 rounded-full text-white text-sm">
+      <div className="flex items-center space-x-3">
+        <button className="h-7 px-3 rounded-full bg-[#202126] border border-[#2f3036] text-xs text-white hover:border-orange-500 transition-colors">
+          🔥 OpenClaw
+        </button>
+        <div className="flex items-center space-x-2 bg-[#252513] border border-yellow-500/20 px-3 py-1.5 rounded-full text-yellow-300 text-xs">
           <span>🪙 {currentUser?.coconuts ?? 0}</span>
-          <span>VIP 会员中心</span>
+          <span className="font-semibold">VIP 会员用户</span>
         </div>
-        <span className="text-gray-400 text-sm">{currentUser?.username}</span>
-        <div className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center">
-          <User className="w-5 h-5 text-gray-300" />
+        <span className="text-gray-400 text-xs">{currentUser?.username}</span>
+        <div className="w-8 h-8 bg-[#2b2c31] border border-[#3a3b42] rounded-full flex items-center justify-center">
+          <User className="w-4 h-4 text-gray-300" />
         </div>
         <button
           onClick={logout}
-          className="text-gray-400 hover:text-orange-500 transition-colors flex items-center space-x-1 text-sm"
+          className="text-gray-500 hover:text-orange-500 transition-colors flex items-center space-x-1 text-xs"
           title="退出登录"
         >
           <LogOut className="w-4 h-4" />
