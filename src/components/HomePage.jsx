@@ -40,9 +40,9 @@ export default function HomePage({ onOpenDrama }) {
   ]
 
   const aiTools = [
+    { icon: Film, title: '海漫AI工作台', desc: '打开海漫AI工作台', href: 'https://tools.himanai.com/' },
     { icon: Video, title: '短视频工具', tag: '去码', desc: '爆款AI短视频' },
     { icon: Image, title: 'AI图片', desc: '高清图片一键生成' },
-    { icon: Film, title: 'AI视频', desc: '创意视频一键生成' },
     { icon: Palette, title: '过人脸工具', desc: '人脸识别一键过检' },
     { icon: Music, title: 'AI配音', desc: '专业配音一键生成' },
     { icon: Wand2, title: '角色一致性', desc: '角色形象保持一致' },
@@ -143,25 +143,29 @@ export default function HomePage({ onOpenDrama }) {
           <h2 className="text-sm font-bold text-white">AI工具</h2>
         </div>
         <div className="grid grid-cols-6 gap-2">
-          {aiTools.map((tool, index) => (
-            <div
-              key={index}
-              className="bg-[#171922] hover:bg-[#20232d] rounded-md p-3 cursor-pointer transition-all group border border-[#252833] hover:border-orange-500"
-            >
-              <div className="bg-gradient-to-br from-orange-500 to-red-500 w-8 h-8 rounded-md flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-                <tool.icon className="w-4 h-4 text-white" />
-              </div>
-              <div className="text-white font-medium text-xs mb-1 flex items-center">
-                {tool.title}
-                {tool.tag && (
-                  <span className="ml-2 bg-red-500 text-white text-[10px] px-1.5 py-0.5 rounded">
-                    {tool.tag}
-                  </span>
-                )}
-              </div>
-              <div className="text-gray-500 text-[11px]">{tool.desc}</div>
-            </div>
-          ))}
+          {aiTools.map((tool) => {
+            const Card = tool.href ? 'a' : 'div'
+            return (
+              <Card
+                key={tool.title}
+                href={tool.href}
+                className="bg-[#171922] hover:bg-[#20232d] rounded-md p-3 cursor-pointer transition-all group border border-[#252833] hover:border-orange-500"
+              >
+                <div className="bg-gradient-to-br from-orange-500 to-red-500 w-8 h-8 rounded-md flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+                  <tool.icon className="w-4 h-4 text-white" />
+                </div>
+                <div className="text-white font-medium text-xs mb-1 flex items-center">
+                  {tool.title}
+                  {tool.tag && (
+                    <span className="ml-2 bg-red-500 text-white text-[10px] px-1.5 py-0.5 rounded">
+                      {tool.tag}
+                    </span>
+                  )}
+                </div>
+                <div className="text-gray-500 text-[11px]">{tool.desc}</div>
+              </Card>
+            )
+          })}
         </div>
       </div>
 
