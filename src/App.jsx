@@ -9,15 +9,45 @@ import { ProjectsProvider } from './context/ProjectsContext'
 
 // 内层组件：登录拦截 + 页面路由
 function AppInner() {
-  const { currentUser } = useAuth()
+  const { currentUser, logout } = useAuth()
   const [currentPage, setCurrentPage] = useState('home')
   // 当前主视图：home | drama
   const [mainView, setMainView] = useState('home')
   // 工作流当前编辑的项目（新建时 null，从"我的项目"进入时为具体项目）
   const [workflowContext, setWorkflowContext] = useState({ projectId: null, dramaType: '真人剧' })
 
-  // 未登录 → 显示登录/注册页
-  if (!currentUser) return <AuthPage />
+  const [afterLogin, setAfterLogin] = useState(null)
+
+  const requireLogin = (action) => {
+    if (currentUser) {
+      action()
+    } else {
+      setAfterLogin(() => action)
+    }
+  }
+
+  const finishLogin = () => {
+    afterLogin()
+    setAfterLogin(null)
+  }
+
+  const navigate = (page) => {
+    if (page === 'myproject' || page === 'material') {
+      requireLogin(() => setCurrentPage(page))
+    } else {
+      setCurrentPage(page)
+    }
+  }
+
+  const signOut = () => {
+    logout()
+    setCurrentPage('home')
+    setMainView('home')
+  }
+
+  if (afterLogin && !currentUser) {
+    return <AuthPage onSuccess={finishLogin} onCancel={() => setAfterLogin(null)} />
+  }
 
   // 新建项目：从首页点击剧种卡片
   const openNewDrama = (type) => {
@@ -45,12 +75,12 @@ function AppInner() {
 
   return (
     <div className="min-h-screen bg-black text-white">
-      <TopNav />
+      <TopNav onLogin={() => requireLogin(() => {})} onLogout={signOut} />
       <div className="flex">
-        <Sidebar currentPage={currentPage} setCurrentPage={setCurrentPage} />
+        <Sidebar currentPage={currentPage} setCurrentPage={navigate} />
         <MainContent
           currentPage={currentPage}
-          onOpenDrama={openNewDrama}
+          onOpenDrama={(type) => requireLogin(() => openNewDrama(type))}
           onOpenProject={openExistingProject}
         />
       </div>

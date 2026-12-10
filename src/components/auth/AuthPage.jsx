@@ -4,14 +4,13 @@ import Logo from '../Logo'
 import { useAuth } from '../../context/AuthContext'
 
 // 登录 & 注册 二合一页面
-export default function AuthPage() {
+export default function AuthPage({ onSuccess, onCancel }) {
   const { login, register } = useAuth()
   const [mode, setMode] = useState('login') // login | register
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [password2, setPassword2] = useState('')
   const [error, setError] = useState('')
-  const [loading, setLoading] = useState(false)
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -30,14 +29,13 @@ export default function AuthPage() {
       return
     }
 
-    setLoading(true)
-    // 模拟短暂的请求
-    setTimeout(() => {
-      const fn = mode === 'login' ? login : register
-      const result = fn({ username: username.trim(), password })
-      setLoading(false)
-      if (!result.ok) setError(result.error)
-    }, 300)
+    const authenticate = mode === 'login' ? login : register
+    const result = authenticate({ username: username.trim(), password })
+    if (result.ok) {
+      onSuccess()
+    } else {
+      setError(result.error)
+    }
   }
 
   return (
@@ -47,6 +45,13 @@ export default function AuthPage() {
       <div className="absolute bottom-20 right-20 w-72 h-72 bg-red-500/20 rounded-full blur-3xl"></div>
 
       <div className="relative w-full max-w-md">
+        <button
+          type="button"
+          onClick={onCancel}
+          className="mb-4 text-sm text-gray-400 hover:text-white"
+        >
+          ← 返回功能页
+        </button>
         {/* 顶部 Logo */}
         <div className="flex justify-center mb-8">
           <div className="flex flex-col items-center">
@@ -136,10 +141,9 @@ export default function AuthPage() {
             {/* 提交按钮 */}
             <button
               type="submit"
-              disabled={loading}
               className="w-full bg-gradient-to-r from-orange-500 to-red-500 hover:shadow-lg hover:shadow-orange-500/30 text-white py-2.5 rounded-lg font-medium transition-all disabled:opacity-50"
             >
-              {loading ? '处理中...' : mode === 'login' ? '登 录' : '注 册'}
+              {mode === 'login' ? '登 录' : '注 册'}
             </button>
 
             {mode === 'register' && (
